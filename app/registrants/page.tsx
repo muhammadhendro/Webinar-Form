@@ -42,6 +42,8 @@ export default async function RegistrantsPage() {
                                 <tr className="border-b border-white/5 bg-white/[0.02]">
                                     <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Name</th>
                                     <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Email</th>
+                                    <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Company</th>
+                                    <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Position</th>
                                     <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Phone</th>
                                     <th className="p-4 py-5 font-semibold text-gray-300 text-sm tracking-wider uppercase">Registered At</th>
                                 </tr>
@@ -51,6 +53,8 @@ export default async function RegistrantsPage() {
                                     <tr key={reg.id} className="hover:bg-white/[0.02] transition-colors">
                                         <td className="p-4 font-medium text-white">{reg.name}</td>
                                         <td className="p-4 text-gray-400">{reg.email}</td>
+                                        <td className="p-4 text-gray-400">{reg.company || '-'}</td>
+                                        <td className="p-4 text-gray-400">{reg.position || '-'}</td>
                                         <td className="p-4 text-gray-400">{reg.phone || '-'}</td>
                                         <td className="p-4 text-gray-500 text-sm">
                                             {new Date(reg.created_at).toLocaleString('id-ID', {

@@ -28,6 +28,17 @@ export default function Navbar() {
     }, [])
 
     useEffect(() => {
+        if (isMobileMenuOpen) {
+            document.body.style.overflow = 'hidden'
+        } else {
+            document.body.style.overflow = 'unset'
+        }
+        return () => {
+            document.body.style.overflow = 'unset'
+        }
+    }, [isMobileMenuOpen])
+
+    useEffect(() => {
         const getUser = async () => {
             const { data: { user } } = await supabase.auth.getUser()
             setUser(user)
@@ -43,8 +54,15 @@ export default function Navbar() {
 
     return (
         <header
-            className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5 py-4' : 'bg-transparent py-6'
-                }`}
+            className={`fixed top-0 w-full z-50 transition-all duration-300 
+                ${isMobileMenuOpen
+                    ? 'bg-transparent'
+                    : scrolled
+                        ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5 py-4'
+                        : 'bg-transparent py-6'
+                }
+                ${isMobileMenuOpen ? (scrolled ? 'py-4' : 'py-6') : ''}
+            `}
         >
             <div className="container mx-auto px-6">
                 <nav className="flex items-center justify-between">
@@ -104,7 +122,7 @@ export default function Navbar() {
 
                     {/* Mobile Menu Overlay */}
                     <div
-                        className={`fixed inset-0 bg-[#0a0a0a] z-40 flex flex-col items-center justify-center space-y-8 transition-transform duration-300 md:hidden ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+                        className={`fixed inset-0 bg-[#0a0a0a]/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center space-y-8 transition-all duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
                             }`}
                     >
                         {navItems.map((item) => (
@@ -118,6 +136,15 @@ export default function Navbar() {
                                 {item.name}
                             </Link>
                         ))}
+
+                        <Link
+                            href="/register"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="px-8 py-3 rounded-full text-lg font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition-all"
+                        >
+                            Get Tickets
+                        </Link>
+
                         {user ? (
                             <>
                                 <Link

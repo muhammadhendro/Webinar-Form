@@ -72,6 +72,18 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
+                            <label htmlFor="company" className="text-sm font-medium text-gray-300 ml-1">Nama Perusahaan</label>
+                            <input
+                                required
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="PT. Inovasi Teknologi"
+                                className="w-full bg-[#1a1a1e] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all font-medium"
+                            />
+                        </div>
+
+                        <div className="space-y-2">
                             <label htmlFor="email" className="text-sm font-medium text-gray-300 ml-1">Email Address</label>
                             <input
                                 required
@@ -84,14 +96,28 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="phone" className="text-sm font-medium text-gray-300 ml-1">Phone (Optional)</label>
+                            <label htmlFor="phone" className="text-sm font-medium text-gray-300 ml-1">Phone</label>
                             <input
+                                required
                                 type="tel"
                                 id="phone"
                                 name="phone"
-                                placeholder="+1 (555) 000-0000"
-                                pattern="^[0-9\+\-\(\)\s]*$"
-                                title="Only numbers and standard phone symbols are allowed."
+                                placeholder="+62 812 3456 7890"
+                                defaultValue="+62"
+                                pattern="^.{10,}$"
+                                title="Please enter a valid phone number (min 10 characters)"
+                                className="w-full bg-[#1a1a1e] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all font-medium"
+                            />
+                        </div>
+
+                        <div className="space-y-2">
+                            <label htmlFor="position" className="text-sm font-medium text-gray-300 ml-1">Jabatan</label>
+                            <input
+                                required
+                                type="text"
+                                id="position"
+                                name="position"
+                                placeholder="Software Engineer"
                                 className="w-full bg-[#1a1a1e] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all font-medium"
                             />
                         </div>
